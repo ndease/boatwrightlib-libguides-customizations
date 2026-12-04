@@ -1737,3 +1737,112 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 </script>
+<style>
+  #library-chat-hm{
+    position: fixed;
+    bottom: 2.6rem;
+    right: calc(50vw - 6rem);
+    z-index: 10;
+    padding: 1rem;
+  }
+
+  .give-button-mobile-safari-fix-hm {
+    bottom: calc(2.6rem + 45px) !important;
+  }
+
+  @media screen and (min-width:1024px){
+    #library-chat-hm {
+      padding: 1.3rem;
+      bottom: 1rem;
+      margin-bottom: 0;
+      right: 1rem;
+    }
+  }
+/* ==========================================================================
+   Floating "Chat @ Boatwright" button
+   Extracted from library.richmond.edu (components.min.css + inline styles)
+   and consolidated into one standalone rule set.
+
+   Markup:
+   <a id="library-chat-hm" class="button-hm teal-dk sticky-button"
+      href="https://library.richmond.edu/chat.html"
+      onclick="window.open(this.href,'newwindow','width=600,height=600');return false;">
+     Chat @ Boatwright
+   </a>
+   ========================================================================== */
+
+/* Optional: the site loads Roboto from Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@700&display=swap");
+
+.sticky-button.teal-dk {
+  /* base button */
+  position: relative;
+  display: inline-block;
+  width: auto;
+  max-width: 40rem;
+  margin: 0.5rem auto;
+  padding: 0.75rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.2s;
+
+  /* typography */
+  font-family: Roboto, Tahoma, sans-serif;
+  font-size: 0.875rem;          /* 14px */
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.3rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  /* pill shape + shadow */
+  border-radius: 1000px;
+  overflow: hidden;
+  box-shadow: 0 5px 5px 0 rgba(0, 0, 0, 0.25);
+
+  /* teal-dk colors */
+  color: #fff;
+  background-color: #00857c;    /* rgb(0, 133, 124) */
+  border: 1px solid #00857c;
+}
+
+.sticky-button.teal-dk:hover,
+.sticky-button.teal-dk:focus {
+  color: #00857c;
+  background: #fff;
+  border: 1px solid #00857c;
+  text-decoration: none;
+}
+
+/* Fixed positioning (the site does this on the #library-chat-hm id) */
+#library-chat-hm {
+  position: fixed;
+  z-index: 10;
+  bottom: 2.6rem;
+  right: calc(50vw - 6rem);     /* roughly centered on small screens */
+  padding: 1rem;
+}
+
+@media screen and (min-width: 1024px) {
+  #library-chat-hm {
+    bottom: 1rem;
+    right: 1rem;                /* bottom-right corner on desktop */
+    margin-bottom: 0;
+    padding: 1.3rem;
+  }
+}
+
+/* Hidden when printing */
+@media print {
+  .sticky-button {
+    display: none !important;
+  }
+}
+
+</style>
+<a id="library-chat-hm" class="button-hm  teal-dk sticky-button" href="https://library.richmond.edu/chat.html" onclick="window.open('https://library.richmond.edu/chat.html', 
+                         'newwindow', 
+                         'width=600,height=600'); 
+              return false;">Chat @ Boatwright</a>
+
