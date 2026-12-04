@@ -1,57 +1,47 @@
 <body class="s-lg-guide-body">
 <style>
-#s-lg-tabs-container .nav-tabs > li > a, #s-lg-tabs-container .nav-tabs > li > button, #s-lg-tabs-container .nav-pills > li > a, #s-lg-tabs-container .nav-pills > li > button {
-background: #900;
-color: white;
-text-decoration: none;
-padding: .5em;
+/* Tab-layout guides: red horizontal tabs. Covers BS3 markup (li.active > a) and BS5 markup (.nav-link.active). */
+#s-lg-tabs-container .nav-tabs > li > a, #s-lg-tabs-container .nav-tabs > li > button,
+#s-lg-tabs-container .nav-tabs .nav-link {
+  background: #900;
+  color: #fff;
+  text-decoration: none;
+  padding: .5em;
+  border: 0;
+  border-radius: 0;
 }
 
-#s-lg-tabs-container .nav-tabs > li > a:hover, #s-lg-tabs-container .nav-tabs > li > button:hover, #s-lg-tabs-container .nav-pills > li > a:hover, #s-lg-tabs-container .nav-pills > li > button:hover {
-background: #d60000;
+#s-lg-tabs-container .nav-tabs > li > a:hover, #s-lg-tabs-container .nav-tabs > li > button:hover,
+#s-lg-tabs-container .nav-tabs > li > a:focus, #s-lg-tabs-container .nav-tabs > li > button:focus,
+#s-lg-tabs-container .nav-tabs .nav-link:hover, #s-lg-tabs-container .nav-tabs .nav-link:focus {
+  border: 0;
+  background-color: #d60000 !important;
+  color: #fff;
 }
 
-
-.nav-tabs>li.active>a, .nav-tabs>li.active>a:focus, .nav-tabs>li.active>a:hover {
-border-radius: 0;
-border-top:0 !important;
+#s-lg-tabs-container .nav-tabs > .active > a, #s-lg-tabs-container .nav-tabs > .active > button,
+#s-lg-tabs-container .nav-tabs .nav-link.active {
+  color: #fff;
+  background-color: #d60000;
+  border-top: 0 !important;
 }
 
-#s-lg-tabs-container .nav-tabs > li > a:hover, #s-lg-tabs-container .nav-tabs > li > button:hover, #s-lg-tabs-container .nav-pills > li > a:hover, #s-lg-tabs-container .nav-pills > li > button:hover {
-border: 0;
-background-color: #d60000 !important;
-color: white;
+#s-lg-tabs-container .nav-tabs > li:not(:last-child) > a, #s-lg-tabs-container .nav-tabs > li:not(:last-child) > button,
+#s-lg-tabs-container .nav-tabs > li:not(:last-child) > .nav-link {
+  border-bottom: 0;
 }
 
-#s-lg-tabs-container .nav-tabs > .active > a, #s-lg-tabs-container .nav-tabs > .active > button, #s-lg-tabs-container .nav-pills > .active > a, #s-lg-tabs-container .nav-pills > .active > button {
-color: #fff;
-background-color: #d60000;
+#s-lg-tabs-container .nav-tabs .s-lg-tab-top-link {
+  font-weight: bold;
 }
 
-#s-lg-tabs-container .nav-tabs > li:not(:last-child) > a, #s-lg-tabs-container .nav-tabs > li:not(:last-child) > button, #s-lg-tabs-container .nav-pills > li:not(:last-child) > a, #s-lg-tabs-container .nav-pills > li:not(:last-child) > button {
-border-bottom: 0;
+/* Split button: page link + dropdown toggle for sub-pages */
+#s-lg-tabs-container .nav-tabs .s-lg-tab-drop {
+  border-left: 1px solid transparent;
 }
 
-#s-lg-tabs-container .nav-tabs > li > a, #s-lg-tabs-container .nav-tabs > li > button, #s-lg-tabs-container .nav-pills > li > a, #s-lg-tabs-container .nav-pills > li > button {
-border: 0;
-}
-
-#s-lg-tabs-container .nav-tabs > li > a.s-lg-tab-top-link, #s-lg-tabs-container .nav-tabs > li > a.s-lg-tab-top-link:hover, #s-lg-tabs-container .nav-tabs > li > button.s-lg-tab-top-link, #s-lg-tabs-container .nav-tabs > li > button.s-lg-tab-top-link:hover {
-border-radius: 0;
-font-weight: bold;
-padding: .5em;
-}
-
-#s-lg-tabs-container .nav-tabs > li > a.s-lg-tab-drop {
-border-radius: 0;
-padding: .5em;
-border-left: 1px solid transparent;
-}
-
-#s-lg-tabs-container .nav-tabs > li > a.s-lg-tab-drop:hover {
-border-radius: 0;
-border-left: 1px solid #bbb;
-padding: .5em;
+#s-lg-tabs-container .nav-tabs .s-lg-tab-drop:hover {
+  border-left: 1px solid #bbb;
 }
 </style>
 {{skip_link}}
@@ -64,7 +54,7 @@ padding: .5em;
     <nav id="s-lib-bc" class="container" aria-label="breadcrumb">
         {{breadcrumbs}}
     </nav>
-    <div class="pull-right">
+    <div class="float-end">
         <!--<div id="s-lg-guide-header-search">
             {{guide_search}}        </div>-->
         {{ADMIN_MINI_CMD_BAR}}
@@ -107,13 +97,13 @@ padding: .5em;
                 {{print_url_display}}
             </li>
         </ul>
-        <div id="s-lib-footer-login-link" class="pull-right pad-right-med">
+        <div id="s-lib-footer-login-link" class="float-end pad-right-med">
             {{login_url_display}}        </div>
     </div>
     <div class="pad-bottom-sm clearfix">
-        <div id="s-lib-footer-support-link" class="pull-right pad-right-med">
+        <div id="s-lib-footer-support-link" class="float-end pad-right-med">
             {{support_url_display}}        </div>
-        <div id="s-lg-guide-header-subjects" class="pad-top-sm pad-left-med pad-right-med pull-left">
+        <div id="s-lg-guide-header-subjects" class="pad-top-sm pad-left-med pad-right-med float-start">
             {{guide_subjects}}
         </div>
         <div id="s-lg-guide-header-tags" class="pad-top-sm pad-left-med">
@@ -125,11 +115,11 @@ padding: .5em;
 </footer>
 <!-- scroll_top.twig -->
 <div id="s-lib-scroll-top">
-    <a href="javascript:void(0);" onclick="jQuery('body').focus();" title="Back to Top"
+    <a href="#" onclick="jQuery('body').focus(); window.scrollTo({top: 0, behavior: 'smooth'}); return false;" title="Back to Top"
        aria-label="Back to Top">
         <span class="fa-stack fa-lg" aria-hidden="true">
             <i class="fa fa-square-o fa-stack-2x"></i>
-            <i class="fa fa-angle-double-up fa-stack-1x" style="position:relative; bottom:2px;"></i>
+            <i class="fa fa-angle-double-up fa-stack-1x"></i>
         </span>
     </a>
 </div>

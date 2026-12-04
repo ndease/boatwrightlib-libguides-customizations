@@ -30,41 +30,40 @@
     <section aria-label="Content by Subject">
         <div id="s-lg-sb-cols" class="row">
             <div id="col1" class="col-md-8 center">
-                <ul class="nav nav-tabs margin-bottom-med">
-                    <li class="active">
-                        <a href="#s-lg-sb-guides" data-toggle="tab">
+                <ul class="nav nav-tabs margin-bottom-med" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <a href="#s-lg-sb-guides" id="s-lg-sb-guides-tab" class="nav-link active" data-bs-toggle="tab" data-bs-target="#s-lg-sb-guides" role="tab" aria-controls="s-lg-sb-guides" aria-selected="true">
                             {{guides_tab_label}}
                         </a>
                     </li>
 
-                    <li class="">
-                        <a href="#s-lg-sb-databases" data-toggle="tab">
+                    <li class="nav-item" role="presentation">
+                        <a href="#s-lg-sb-databases" id="s-lg-sb-databases-tab" class="nav-link" data-bs-toggle="tab" data-bs-target="#s-lg-sb-databases" role="tab" aria-controls="s-lg-sb-databases" aria-selected="false">
                             {{databases_tab_label}}
                         </a>
                     </li>
 
-                    <li class="">
-                        <a href="#s-lg-sb-blog-posts" data-toggle="tab">
+                    <li class="nav-item" role="presentation">
+                        <a href="#s-lg-sb-blog-posts" id="s-lg-sb-blog-posts-tab" class="nav-link" data-bs-toggle="tab" data-bs-target="#s-lg-sb-blog-posts" role="tab" aria-controls="s-lg-sb-blog-posts" aria-selected="false">
                             {{blog_posts_tab_label}}
                         </a>
                     </li>
-
-                                    </ul>
+                </ul>
 
                 <div class="tab-content margin-bottom-med">
-                    <div class="tab-pane active" id="s-lg-sb-guides">
+                    <div class="tab-pane fade show active" id="s-lg-sb-guides" role="tabpanel" aria-labelledby="s-lg-sb-guides-tab" tabindex="0">
                         <div id="s-lg-sb-content-guides" class="pad-right-sm"></div>
                     </div>
 
-                    <div class="tab-pane" id="s-lg-sb-databases">
+                    <div class="tab-pane fade" id="s-lg-sb-databases" role="tabpanel" aria-labelledby="s-lg-sb-databases-tab" tabindex="0">
                         <div id="s-lg-sb-content-databases" class="pad-right-sm"></div>
                     </div>
 
-                    <div class="tab-pane" id="s-lg-sb-blog-posts">
+                    <div class="tab-pane fade" id="s-lg-sb-blog-posts" role="tabpanel" aria-labelledby="s-lg-sb-blog-posts-tab" tabindex="0">
                         <div id="s-lg-sb-content-blog-posts" class="pad-right-sm"></div>
                     </div>
 
-                    <div class="tab-pane" id="s-lg-sb-er-courses">
+                    <div class="tab-pane fade" id="s-lg-sb-er-courses" role="tabpanel" tabindex="0">
                         <div id="s-lg-sb-content-er-courses" class="pad-right-sm"></div>
                     </div>
                 </div>
@@ -85,28 +84,26 @@
 <!-- END: Page Footer -->
 </footer>
 <div id="s-lib-alert" title=""><div id="s-lib-alert-content"></div></div><!-- popover.twig -->
-<div id="s-lib-popover-title" class="hide">
+<div id="s-lib-popover-title" class="d-none">
     <span class="text-info">
         <strong>title</strong>
     </span>
 
-    <button type="button" id="popclose" class="close" onclick="jQuery('.s-lib-popover').popover('hide')">
-        &times;
-    </button>
+    <button type="button" id="popclose" class="btn-close" aria-label="Close" onclick="jQuery('.s-lib-popover').popover('hide')"></button>
 </div>
 
-<div id="s-lib-popover-content" class="hide">
-    <i class="fa fa-refresh fa-spin"></i> Loading...
-    <button class="btn btn-default btn-sm popclose" type="button">Close</button>
+<div id="s-lib-popover-content" class="d-none">
+    <span class="spinner-border spinner-border-sm" aria-hidden="true"></span> Loading...
+    <button class="btn btn-outline-secondary btn-sm popclose" type="button">Close</button>
 </div>
 <!-- !popover.twig -->
 <!-- scroll_top.twig -->
 <div id="s-lib-scroll-top">
-    <a href="javascript:void(0);" onclick="jQuery('body').focus();" title="Back to Top"
+    <a href="#" onclick="jQuery('body').focus(); window.scrollTo({top: 0, behavior: 'smooth'}); return false;" title="Back to Top"
        aria-label="Back to Top">
         <span class="fa-stack fa-lg" aria-hidden="true">
             <i class="fa fa-square-o fa-stack-2x"></i>
-            <i class="fa fa-angle-double-up fa-stack-1x" style="position:relative; bottom:2px;"></i>
+            <i class="fa fa-angle-double-up fa-stack-1x"></i>
         </span>
     </a>
 </div>

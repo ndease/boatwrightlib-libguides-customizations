@@ -2,60 +2,238 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 <style>
+/* ==========================================================================
+   Boatwright Library LibGuides customizations (Bootstrap 5)
+   Brand values follow www.richmond.edu (core.min.css):
+     red #900 / hover red #d60000 / navy #093b78 / text #262525
+     greys #f3f2f2 #dedddc #d2d0cf #bab6b5
+     Roboto for body text, Domaine Display Narrow for headings
+   ========================================================================== */
+
 @font-face {
-  font-family: Domaine Display Narrow;
+  font-family: "Domaine Display Narrow";
+  font-display: swap;
   src: url(https://d2jv02qf7xgjwx.cloudfront.net/sites/14/include/DomaineDisplayNarrowWeb-Bold.otf);
 }
 
 @font-face {
-  font-family: Domaine Display Narrow Italic;
+  font-family: "Domaine Display Narrow Italic";
+  font-display: swap;
   src: url(https://d2jv02qf7xgjwx.cloudfront.net/sites/14/include/DomaineDisplayNarrowWeb-BoldItalic.otf);
 }
 
-.urheader {
-  margin: auto;
-  width: 1170px;
+/* ---------- Bootstrap 5 theme variables ---------- */
+:root {
+  --ur-red: #900;
+  --ur-red-hover: #d60000;
+  --ur-navy: #093b78;
+  --ur-text: #262525;
+  --ur-grey-1: #f3f2f2;
+  --ur-grey-2: #dedddc;
+  --ur-grey-3: #d2d0cf;
+  --ur-grey-4: #bab6b5;
+
+  --bs-body-font-family: "Roboto", Tahoma, sans-serif;
+  --bs-body-font-size: 1rem;
+  --bs-body-font-weight: 400;
+  --bs-body-line-height: 1.5;
+  --bs-body-color: #262525;
+  --bs-body-bg: #f3f2f2;
+  --bs-primary: #900;
+  --bs-primary-rgb: 153, 0, 0;
+  --bs-link-color: #262525;
+  --bs-link-hover-color: #900;
+  --bs-border-radius: 0;
+  --bs-border-radius-sm: 0;
+  --bs-border-radius-lg: 0;
+  font-size: 1rem;
 }
 
-.urheader a{
-color: #900;
-font-weight: bold;
-  font-family: Domaine Display Narrow, "Times New Roman", Times, serif;
+/* ---------- Base ---------- */
+body {
+  background-color: var(--ur-grey-1);
+  color: var(--ur-text);
+  font-family: "Roboto", Tahoma, sans-serif;
+  font-weight: 400;
+  line-height: 1.5;
+  font-size: 1rem;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.urheader > h2 {
-font-size:calc(2rem + (2.25 - 2) * ((100vw - 20rem) / (64 - 20)));
+/* Headings. Colour and the selectors below also beat the Look & Feel stylesheet
+   (/lookfeel.css), which sets Poppins and #181c32 on headings, .s-lib-header h1
+   and the collapsible box / accordion buttons used on the A-Z page. */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.public-collapsible-box h2.accordion-header > button,
+h2.s-lib-box-title button {
+  font-family: "Domaine Display Narrow", "Times New Roman", Times, serif;
+  color: var(--ur-text);
+  font-style: normal;
+  font-weight: 500 !important;
+  letter-spacing: normal;
+  line-height: 1.2;
+}
+
+#s-lg-guide-header-info h1, .s-lib-header h1 {
+  font-family: "Domaine Display Narrow", "Times New Roman", Times, serif;
+  color: var(--ur-text);
+  font-size: calc(2.5rem + (2.875 - 2.5) * ((100vw - 20rem) / (64 - 20)));
+}
+
+p {
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+/* Links: richmond.edu style = bold, no underline, red bottom border that disappears on hover */
+a {
+  color: var(--ur-text);
+  font-weight: bold;
+  text-decoration: none; /* Bootstrap 5 underlines links by default */
+  border-bottom: 1px solid var(--ur-red);
+  word-wrap: break-word;
+  transition: 0.2s all ease;
+}
+
+/* Visited links keep the normal text colour. Needed because the Look & Feel
+   stylesheet (/lookfeel.css) sets a:visited { color: #2954d1; }, which outranks a plain "a" rule. */
+a:visited {
+  color: var(--ur-text);
+}
+
+a:hover, a:focus, a:visited:hover, a:visited:focus {
+  color: var(--ur-red);
+  border-bottom-color: transparent;
+  text-decoration: none;
+}
+
+/* Buttons and prev/next links keep their own colours when visited */
+a.btn:visited {
+  color: var(--bs-btn-color);
+}
+
+#s-lg-page-prevnext .page-link,
+#s-lg-page-prevnext .page-link:visited {
+  color: var(--ur-text);
+}
+
+#s-lg-page-prevnext .page-link:hover,
+#s-lg-page-prevnext .page-link:focus {
+  color: var(--ur-red);
+}
+
+/* No red underline on links that wrap images, buttons and UI chrome */
+a:has(img),
+a.btn,
+a.s-lg-label-more,
+a.badge,
+.nav a,
+.navbar a,
+.breadcrumb a,
+.dropdown-menu a,
+.dropdown-item,
+.list-group-item a,
+.slick-track a,
+#s-lib-scroll-top > a,
+#s-lg-profile-nav a,
+footer a {
+  border-bottom: 0;
+}
+
+/* Visible keyboard focus (richmond.edu uses a navy outline) */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible,
+.nav-link:focus-visible,
+.dropdown-item:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible {
+  outline: 2px solid var(--ur-navy);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--ur-navy);
+  box-shadow: 0 0 0 0.2rem rgba(9, 59, 120, 0.25);
+}
+
+/* Fix icon height on A-Z page so it inherits the height of the image */
+.s-lg-icon {
+  max-width: inherit;
+}
+
+.s-lib-color-lt-grey {
+  color: #212121;
+}
+
+/* ---------- Layout ---------- */
+/* Same page frame as richmond.edu (.grid-container): max 90rem wide, centered,
+   0.9375rem side padding on phones and 1.25rem from 40em up.
+   !important is needed because the Look & Feel stylesheet (/lookfeel.css)
+   sets .container { max-width: none !important; --bs-gutter-x: 3.75rem !important; } */
+.container {
+  max-width: 90rem !important;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 0.9375rem !important;
+  padding-right: 0.9375rem !important;
 }
 
 @media print, screen and (min-width: 40em) {
-    .div.urheader a {
-        font-size:2.5rem
-    }
+  .container {
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  .urheader {
+    text-align: center;
+  }
+
+  /* Hide the breadcrumb band; page titles in #s-lib-public-header stay visible */
+  div#s-lg-guide-header,
+  #s-lib-public-header > #s-lib-bc,
+  header > #s-lib-bc {
+    display: none;
+  }
+}
+
+/* ---------- University of Richmond header ---------- */
+.urheader {
+  background: #fff;
+  margin: auto;
+  padding-top: 1em;
+  padding-bottom: 1em;
+  width: 100%;
+}
+
+.urheader a {
+  color: var(--ur-red);
+  font-weight: bold;
+  font-family: "Domaine Display Narrow", "Times New Roman", Times, serif;
+  border-bottom: none;
+}
+
+.urheader > h2 {
+  font-size: calc(2rem + (2.25 - 2) * ((100vw - 20rem) / (64 - 20)));
+}
+
+@media print, screen and (min-width: 40em) {
+  div.urheader a {
+    font-size: 2.5rem;
+  }
 }
 
 @media print, screen and (min-width: 64em) {
-    div.urheader a {
-        font-size:3rem
-    }
-}
-
-/*Fix icon height on A-Z page so it inherits the height of the image*/
-.s-lg-icon {
-   max-width:inherit;
-}
-
-#s-lib-bc {
-background: linear-gradient(
-90deg, #093B78 30%, rgba(255,255,255,0.85) 100%);
-}
-
-#s-lib-admin-bc .breadcrumb, #s-lib-bc .breadcrumb a{
-    color: #fff;
-    text-transform: uppercase;
-}
-
-#s-lib-admin-bc .breadcrumb>.active, #s-lib-bc .breadcrumb>.active {
-color: #fff;
+  div.urheader a {
+    font-size: 3rem;
+  }
 }
 
 /* The sticky class is added to the navbar with JS when it reaches its scroll position */
@@ -65,592 +243,962 @@ color: #fff;
   width: 100%;
 }
 
-/*hide button to show more profiles since profile landing page shows everyone, not just librarians 
-#col2 > div:nth-child(3) .s-lg-hp-btn-section {
-        display: none; 
-    }
-*/
-:root{
-    font-size:1rem;
-}
-
-@media (min-width: 768px) {
-    .container {
-        width:750px;
-    }
-}
-
-@media (min-width: 992px) {
-    .container {
-        width:90%;
-    }
-}
-
-@media (min-width: 1480px) {
-    .container {
-        width:1400px;
-    }
-}
-
-@media(max-width:500px){
-    #s-lib-bc{
-    display:none;
-}
-}
-
-h1,h2,h3,h4,h5{
-    font-family: "Domaine Display Narrow", "Times New Roman", Times, serif;
-    font-style: normal;
-    font-weight: 500 !important;
-    letter-spacing: normal;
-
-}
-
-#s-lg-guide-header-info h1, .s-lib-header h1{
-    font-size: calc(2.5rem + (2.875 - 2.5) * ((100vw - 20rem) / (64 - 20)));
-}
-
-div#s-lg-guide-header-info {
-    padding: 6px 8px;
-}
-
-#s-lib-admin-bc .breadcrumb, #s-lib-bc .breadcrumb {
-    margin: 0.2rem 0 0.2rem 0;
-}
-body{
-    background-color:#f3f2f2;
-    color:#262525;
-    font-family: "Roboto",Tahoma,sans-serif;
-    font-weight: 400;
-    line-height: 1.5;
-    font-size:1rem;
-    margin:0;
-    padding:0;
-}
-
-@media(max-width: 1023px){
-#s-lib-public-main{
-    margin:1em;
-}
-
-#s-lg-side-nav-content{
-    margin:1em;
-}
-
-#s-lg-tabs-container{
-    margin:1em;
-}
-
-#s-lg-guide-main{
-    margin:1em;
-}
-
-.urheader {
-    text-align: center;
-}
-
-div#s-lib-public-header {
-    display: none;
-}
-
-div#s-lg-guide-header{
-    display: none;
-}
-}
-
-p{
-    margin-bottom: 1rem;
-    line-height:1.5;
-}
-
-
-a {
-    font-weight: bold;
-    border-bottom: 1px solid #900;
-    word-wrap: break-word;
-    transition: 0.2s all ease;
-    color:rgb(38, 37, 37);
-}
-
-a:hover, a:focus, a:visited:hover {
-    border-bottom: 0px solid transparent;
-    text-decoration: none;
-}
-
-a:hover, a:focus {
-    color: #900;
-}
-
-.nav > li > a:hover, .nav > li > a:focus {
-    outline: none;
-}
-
-a.s-lg-label-more{
-border-bottom:0px;
-}
-
-#s-lib-scroll-top > a{
-    border-bottom:0px;
-}
-/*#s-lg-guide-header-info h1, .s-lib-header h1{
-    font-size: calc(2.5rem + (2.875 - 2.5) * ((100vw - 20rem) / (64 - 20)));
-}*/
-
-.s-lib-box .s-lib-box-title {
-    background-color:transparent;
-    font-size: calc(2rem + (2.25 - 2) * ((100vw - 20rem) / (64 - 20))) !important;
-    color:#262525;
-    border-bottom: 0;
-}
-
-.s-lib-box{
-    border:0;
-    box-shadow:none;
-    background-color:transparent;
-}
-
-ul.nav.nav-pills.nav-stacked.split-button-nav {
-    border: 1px solid #bab6b5;
-}
-
-ul.nav.nav-pills.nav-stacked.split-button-nav {
-    border-left-width: 4px;
-    border-left-color: #bab6b5;
-    border-left-style: solid;
-}
-
-#s-lg-tabs-container .nav-tabs > li > a, #s-lg-tabs-container .nav-tabs > li > button, #s-lg-tabs-container .nav-pills > li > a, #s-lg-tabs-container .nav-pills > li > button {
-    border-radius:0;
-    -webkit-border-radius: 0;
-    -moz-border-radius: 0;
-    background: #fff;
-    color:inherit;
-    font-weight: normal;
-    text-decoration: underline;
-}
-
-#s-lg-tabs-container .nav-tabs > li:not(:last-child) > a, #s-lg-tabs-container .nav-tabs > li:not(:last-child) > button, #s-lg-tabs-container .nav-pills > li:not(:last-child) > a, #s-lg-tabs-container .nav-pills > li:not(:last-child) > button {
-    border-bottom: 1px solid #bab6b5;
-}
-
-#s-lg-tabs-container .nav-tabs > .active > a, #s-lg-tabs-container .nav-tabs > .active > button, #s-lg-tabs-container .nav-pills > .active > a, #s-lg-tabs-container .nav-pills > .active > button {
-    color: #ffffff;
-    cursor: default;
-    background-color: #093b78;
-    border: 1px solid transparent;
-    -webkit-border-radius: 0;
-    -moz-border-radius: 0;
-    border-radius: 0;
-    border-bottom-color: transparent;
-    font-weight: normal;
-}
-
-#s-lg-tabs-container .nav-tabs > li > a:hover, #s-lg-tabs-container .nav-tabs > li > button:hover, #s-lg-tabs-container .nav-pills > li > a:hover, #s-lg-tabs-container .nav-pills > li > button:hover {
-    border: 1px solid transparent;
-    -webkit-border-radius: 0;
-    -moz-border-radius: 0;
-    border-radius: 0;
-    background-color: #d2d0cf !important;
-    color: #900;
-}
-
-#s-lg-tabs-container .nav-tabs > .active:hover > a, #s-lg-tabs-container .nav-tabs > .active > button:hover, #s-lg-tabs-container .nav-pills > .active > a:hover, #s-lg-tabs-container .nav-pills > .active > button:hover {
-    -webkit-border-radius: 0;
-    -moz-border-radius: 0;
-    border-radius: 0;
-    border-bottom-color: transparent;
-    background-color: #d60000 !important;
-    font-weight: normal;
-}
-
-#s-lg-tabs-container .nav-tabs > li > a:focus, #s-lg-tabs-container .nav-tabs > li > button:focus, #s-lg-tabs-container .nav-pills > li > a:focus, #s-lg-tabs-container .nav-pills > li > button:focus{
- border: 1px solid transparent;
--webkit-border-radius: 0;
--moz-border-radius: 0;
-border-radius: 0;
-background-color: #d2d0cf !important;
-color: #900;
-}
-
-.nav-stacked>li+li {
-    margin-top: 0;
-    margin-left: 0;
-}
-
-#s-lg-tabs-container .nav-tabs > .active > a, #s-lg-tabs-container .nav-tabs > .active > button, #s-lg-tabs-container .nav-pills > .active > a, #s-lg-tabs-container .nav-pills > .active > button {
-background:#900;
-color:#fff;
-}
-
-.s-lib-profile-container{
-    background:#dedddc;
-    border-bottom-right-radius: 50px;
-    padding:20px;
-
-}
-
-.s-lib-profile-email a{
-    width:100%;
-    display:block;
-    border:0;
-    border-radius:0;
-    color: #fff !important;
-    background-color: #900 !important;
-    text-transform: uppercase;
-
-}
-.s-lib-profile-email a:focus, .s-lib-profile-email a:hover{
- background-color: #d60000 !important;
-}
-
-.label-info[href]:hover{
-background-color: #d60000;
-border:0;
-}
-
-.s-lib-profile-widget button{
-    width:100%;
-    display:block;
-    border:0;
-    border-radius:0;
-    color: #fff !important;
-    background-color: #900 !important;
-    text-transform: uppercase;
-
-}
-
-#s-lib-bc{
-    background:transparent;
-}
-
-#s-lib-bc a {
-    border-bottom:none;
-}
-#s-lg-guide-header{
-margin:0;
-width:100%;
-}
-#s-lg-guide-header{
-    background: linear-gradient( 90deg, #093B78 30%, rgba(255,255,255,0.85) 100%);
-    border-bottom: 30px solid #900;
-    box-shadow: 0 5px 5px 0 rgba(0,0,0,0.4);
-    margin-bottom:1.5em;
-}
-
-#s-lib-public-header{
-margin:0;
-width:100%;
-}
-
-#s-lib-public-header{
-    background: linear-gradient( 90deg, #093B78 30%, rgba(255,255,255,0.85) 100%);
-    border-bottom: 30px solid #900;
-    box-shadow: 0 5px 5px 0 rgba(0,0,0,0.4);
-    margin-bottom:1.5em;
-}
-
-
-/*remove scroll button*/
-#s-lib-scroll-top{
-    display:none;
-}
-
-/*ur header customizations */
-
-.urheader{
-background:white;
-padding-top:1em;
-padding-bottom:1em;
-width:100%;
-}
-
-.urheader a{
-border-bottom: none;
-}
-/*
-#university-logo-hm{
-    background: url(https://d2n43swdo6jzfk.cloudfront.net/dist/img/svg/shield-wordmark-inline-RGB.svg) center center no-repeat;
-    background-size: 100% 100%;
-    display: block;
-    width:300px;
-    padding:2em;
-    transition: 0.2s all ease;
-}
-
-#university-logo-hm a {
-    border-bottom:0;
-}*/
-
-footer {
-    background: #262525;
-    color: #BAB6B5;
-    padding-top: 50px;
-    padding-bottom: 50px;
-}
-
-.s-lib-footer{
-
-    background: #262525;
-    color: #BAB6B5;
-    border-bottom: 1px solid #bab6b5;
-    border-top:0px;
-
-}
-
-span.s-lg-text-greyout {
-    color: #BAB6B5;
-}
-
-#s-lib-footer-login-link a, #s-lib-footer-support-link a {
-    color:#BAB6B5 !important;
-}
-
-footer a{
-    color:#BAB6B5;
-    border-bottom: 0px;
-}
-
-div#s-lg-guide-header-info {
-    margin-bottom: 20px;
-}
-
-/*accordion style for heather/kyle */
-
-div.panel > div.panel-heading {
-    background: rgb(222, 221, 220) !important;
-    border: 0 !important;
-}
-
-.panel.panel-default {
-    background: transparent;
-    border: 0;
-}
-
-/*fix side tabs */
-
-.s-lg-tabs-side .s-lg-boxnav {
-    margin-left: 0px;
-}
-
-.s-lg-tabs-side .s-lg-subtab-ul {
-margin-left: 0;
-}
-
-
-ul.list-group.s-lg-boxnav {
-    background: white !important;
-}
-
-.s-lg-tabs-side .s-lg-boxnav .list-group-item {
-    padding-top: 0px;
-    padding-bottom: 4px;
-    margin-top: 0px;
-    margin-bottom: 0px;
-    background-color: white;
-    border-radius: 0;
-    border: 0;
-    border-bottom: 1px solid #bab6b5;
-}
-
-.s-lg-tabs-side .s-lg-boxnav .list-group-item a {
-    border: 0;
-    text-decoration: underline;
-    font-weight: normal;
-}
-.s-lg-tabs-side .s-lg-boxnav .list-group-item:hover {
-background-color: #d2d0cf !important;
-}
-
-.s-lib-box-std .s-lib-box-title {
-background-image: none;
-}
-
-.s-lib-public-side-header > h2{
-color: black !important;
-}
-
-.s-lib-color-lt-grey {
-color: #212121;
-}
-
-.btn-info, .btn-info.active, .btn-info:active, .btn-info:focus, .btn-info:hover {
-    color: #fff !important;
-    background-color: #900;
-    border-color: transparent;
-    border-radius:0;
-    border:0;
-    margin-top: 1em;
-}
-
-.btn-info.active.focus, .btn-info.active:focus, .btn-info.active:hover, .btn-info:active.focus, .btn-info:active:focus, .btn-info:active:hover, .open>.dropdown-toggle.btn-info.focus, .open>.dropdown-toggle.btn-info:focus, .open>.dropdown-toggle.btn-info:hover {
-color: #fff !important;
-background-color: #900;
-border:0;
-}
-
-.btn-info:hover{
-    background-color:#d60000
-}
-
-.btn-primary {
-background-color: #900!important;
-background-repeat: repeat-x;
-background-image: none;
-border:0;
-color:white;
-text-shadow: none;
-border-radius:0;
+/* ---------- Page / guide header band (navy gradient + red bar) ----------
+   Guide pages: the whole #s-lg-guide-header is the band (it only holds the breadcrumb).
+   Public pages (A-Z, homepage, profiles, subjects, search): #s-lib-public-header can
+   also hold the page title and description, so the band goes on the breadcrumb itself
+   and the title sits below it on the page background, like a guide page.
+   The A-Z footer script (scripts/databases-a-z.js) moves the breadcrumb into <header>;
+   "header > #s-lib-bc" covers that case too. */
+#s-lg-guide-header,
+#s-lib-public-header > #s-lib-bc,
+header > #s-lib-bc {
+  width: 100%;
+  max-width: none !important;
+  background: linear-gradient(90deg, var(--ur-navy) 30%, rgba(255, 255, 255, 0.85) 100%);
+  border-bottom: 30px solid var(--ur-red);
+  box-shadow: 0 5px 5px 0 rgba(0, 0, 0, 0.4);
+}
+
+#s-lg-guide-header {
+  margin: 0 0 1.5em 0;
+  padding: 0 !important;
+}
+
+/* Breadcrumb as the band: full width, crumbs lined up with the 90rem page frame */
+#s-lib-public-header > #s-lib-bc,
+header > #s-lib-bc {
+  margin: 0;
+  padding-left: max(1.25rem, calc((100% - 90rem) / 2 + 1.25rem)) !important;
+  padding-right: max(1.25rem, calc((100% - 90rem) / 2 + 1.25rem)) !important;
 }
 
 #s-lib-public-header {
-     padding-bottom: 0px; 
+  max-width: none !important;
+  margin: 0 0 1.5em 0;
+  padding: 0 !important;
+  background: none;
+  border: 0;
+  box-shadow: none;
 }
 
-div.txt.pad-top-sm > a{
-    font-size:1em !important;
- background-color: #dedddc;
-margin-bottom: .5rem;
-padding: .5em;
-border: 0;
+/* Title and description inside the public header use the normal page frame */
+#s-lib-public-header > #s-lib-public-header-title,
+#s-lib-public-header > #s-lib-public-header-desc {
+  max-width: 90rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
 }
 
+#s-lib-public-header > #s-lib-bc + #s-lib-public-header-title,
+#s-lib-public-header > #s-lib-public-header-title:first-child {
+  margin-top: 1.5rem;
+}
+
+#s-lib-public-header > #s-lib-public-header-desc p:last-child {
+  margin-bottom: 0;
+}
+
+div#s-lg-guide-header-info {
+  padding: 6px 8px;
+  margin-bottom: 20px;
+}
+
+/* ---------- Breadcrumbs: richmond.edu arrow style (.breadcrumbs-hm) ----------
+   Navy segments separated by a thin light-blue chevron; the current page is a
+   light-blue segment with navy text. Springshare's markup:
+     ol#s-lib-bc-list.breadcrumb > li.breadcrumb-item > a
+     ... > li#s-lib-bc-page.breadcrumb-item.active (plain text)
+   Each li draws its own arrow tip: ::after is the tip, ::before (normally
+   Bootstrap's "/" divider) is the light-blue edge 1px behind it. */
+#s-lib-bc {
+  background: transparent;
+  padding: 0;
+}
+
+#s-lib-bc .breadcrumb {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  margin: 0 !important;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+}
+
+#s-lib-bc .breadcrumb-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  background: var(--ur-navy);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+#s-lib-bc .breadcrumb-item + .breadcrumb-item {
+  padding-left: 0;
+}
+
+#s-lib-bc .breadcrumb-item::before,
+#s-lib-bc .breadcrumb-item::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  float: none;
+  padding: 0;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+/* Light-blue edge */
+#s-lib-bc .breadcrumb-item::before {
+  right: -9px;
+  width: 9px;
+  background: #c7d2e0;
+  z-index: 2;
+}
+
+/* Arrow tip */
+#s-lib-bc .breadcrumb-item::after {
+  right: -8px;
+  width: 8px;
+  background: var(--ur-navy);
+  z-index: 3;
+}
+
+#s-lib-bc .breadcrumb-item > a {
+  display: block;
+  max-width: 12rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0.25rem 0.9rem 0.25rem 1.25rem;
+  background: var(--ur-navy);
+  color: #fff !important;
+  font-weight: 700;
+  border: 0;
+  transition: none;
+}
+
+#s-lib-bc .breadcrumb-item:first-child > a {
+  padding-left: 0.9rem;
+}
+
+/* Hover: brighter blue, as on richmond.edu */
+#s-lib-bc .breadcrumb-item > a:hover,
+#s-lib-bc .breadcrumb-item > a:focus-visible {
+  background: linear-gradient(to right, #093b78 5px, #0e5ebf 100%);
+  color: #fff !important;
+  text-decoration: none;
+}
+
+#s-lib-bc .breadcrumb-item:hover::after,
+#s-lib-bc .breadcrumb-item:focus-within::after {
+  background: #0e5ebf;
+}
+
+#s-lib-bc .breadcrumb-item > a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+
+/* Current page. !important beats the Look & Feel stylesheet's
+   #s-lib-bc-page { color: #181c32 !important; } */
+#s-lib-bc .breadcrumb-item.active,
+#s-lib-bc #s-lib-bc-page {
+  padding: 0.25rem 0.9rem 0.25rem 1.25rem;
+  background: #c7d2e0;
+  color: var(--ur-navy) !important;
+  font-weight: 700 !important;
+}
+
+#s-lib-bc .breadcrumb-item.active::before {
+  display: none;
+}
+
+#s-lib-bc .breadcrumb-item.active::after {
+  background: #c7d2e0;
+}
+
+/* Admin breadcrumb (LibApps admin pages): plain white text */
+#s-lib-admin-bc .breadcrumb {
+  --bs-breadcrumb-divider-color: #fff;
+  --bs-breadcrumb-item-active-color: #fff;
+  margin: 0 !important;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+#s-lib-admin-bc .breadcrumb a,
+#s-lib-admin-bc .breadcrumb > .active {
+  color: #fff !important;
+}
+
+@media (max-width: 500px) {
+  #s-lib-bc {
+    display: none;
+  }
+}
+
+/* ---------- Boxes ---------- */
+.s-lib-box {
+  border: 0;
+  box-shadow: none;
+  background-color: transparent;
+}
+
+.s-lib-box .s-lib-box-title,
+.s-lib-box-std .s-lib-box-title,
+.s-lib-box .s-lib-box-title button {
+  background-color: transparent;
+  border-radius: 0;
+  background-image: none;
+  font-size: calc(2rem + (2.25 - 2) * ((100vw - 20rem) / (64 - 20))) !important;
+  color: var(--ur-text);
+  border-bottom: 0;
+}
+
+.s-lib-public-side-header > h2 {
+  color: #000 !important;
+}
+
+/* ---------- Profile box ---------- */
+.s-lib-profile-container {
+  background: var(--ur-grey-2);
+  border-bottom-right-radius: 50px;
+  padding: 20px;
+}
+
+h2.s-lib-box-title:has(+ div > div > div.s-lib-profile-container) {
+  font-size: 1.1em !important;
+  text-align: center;
+  background: var(--ur-grey-2);
+  border-top-right-radius: 0;
+  border-top-left-radius: 0;
+}
+
+.s-lib-box-content:has(div.s-lib-profile-container) {
+  padding: 0;
+}
+
+.s-lib-profile-email a,
+.s-lib-profile-widget button {
+  width: 100%;
+  display: block;
+  border: 0;
+  border-radius: 0;
+  color: #fff !important;
+  background-color: var(--ur-red) !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.s-lib-profile-email a:focus, .s-lib-profile-email a:hover,
+.s-lib-profile-widget button:focus, .s-lib-profile-widget button:hover {
+  background-color: var(--ur-red-hover) !important;
+}
+
+/* ---------- Buttons (richmond.edu: square, red, uppercase, bold) ---------- */
+.btn-primary,
+.btn-info {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #900;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #d60000;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-focus-shadow-rgb: 9, 59, 120;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #900;
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: #900;
+  --bs-btn-disabled-border-color: transparent;
+  --bs-btn-border-radius: 0;
+  background-image: none;
+  text-shadow: none;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Springshare's BS5 stylesheet sets .btn-primary colors directly (#2074a2), so set them directly too */
+.btn-primary, .btn-info,
+.btn-primary:active, .btn-info:active,
+.btn-primary.active, .btn-info.active {
+  color: #fff !important;
+  background-color: #900 !important;
+  border-color: transparent !important;
+}
+
+.btn-primary:hover, .btn-primary:focus-visible,
+.btn-info:hover, .btn-info:focus-visible {
+  background-color: #d60000 !important;
+}
+
+.btn-info {
+  margin-top: 1em;
+}
+
+a.btn-spring {
+  color: #fff !important;
+  background-color: var(--ur-red);
+  border: 0;
+  border-radius: 0;
+  margin-top: 1em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+a.btn-spring:hover, a.btn-spring:focus {
+  background-color: var(--ur-red-hover);
+  text-decoration: none;
+}
+
+/* Kyle's custom buttons */
+.btn-carrie-custom {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #990000;
+  --bs-btn-border-color: #000;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #000066;
+  --bs-btn-hover-border-color: #000;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #000066;
+  margin-bottom: 0.5em;
+}
+
+/* Badges (BS3 .label-info was renamed .badge in BS5) */
+.label-info[href]:hover,
+a.badge:hover, a.badge:focus {
+  background-color: var(--ur-red-hover) !important;
+  border: 0;
+}
+
+div.txt.pad-top-sm > a {
+  font-size: 1em !important;
+  background-color: var(--ur-grey-2);
+  margin-bottom: 0.5rem;
+  padding: 0.5em;
+  border: 0;
+}
+
+/* ---------- Navbar ---------- */
 .navbar-default {
-background-color: rgb(222, 221, 220);
-border:0;
+  background-color: var(--ur-grey-2);
+  border: 0;
 }
 
 #s-lg-sb-label-text {
-color: #292929;
+  color: #292929;
 }
 
-.nav-tabs>li.active>a, .nav-tabs>li.active>a:focus, .nav-tabs>li.active>a:hover {
-background-color: #fff;
-}
-.slick-track a{
-    border-bottom:0;
+/* Homepage / profile / search / A-Z index pill bars */
+#s-lg-er-nav > ul > li, #s-lg-hp-nav > ul > li, #s-lg-profile-nav > ul > li, #s-lg-srch-nav > ul > li {
+  background: var(--ur-grey-2) !important;
 }
 
-/*fix tabs & pills*/
+.nav .s-lg-index-nav-btn > button {
+  color: #000;
+}
+
+/* ---------- Pills (BS3: li.active > a, BS5: .nav-link.active) ---------- */
+.nav-pills {
+  --bs-nav-pills-border-radius: 0;
+  --bs-nav-pills-link-active-color: #fff;
+  --bs-nav-pills-link-active-bg: #900;
+}
+
+.nav-pills > li.active > a, .nav-pills > li.active > button,
+.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+  background-color: var(--ur-red);
+  color: #fff;
+  border-radius: 0;
+}
+
+/* ---------- Tabs (subject pages, guide content boxes) ---------- */
+.nav-tabs {
+  --bs-nav-tabs-border-width: 0;
+  --bs-nav-tabs-border-radius: 0;
+  border-bottom: 0;
+}
 
 .nav.nav-tabs.margin-bottom-med {
-margin-bottom: 0 !important;
+  margin-bottom: 0 !important;
 }
 
-.s-lib-jqtabs div.tab-content{
-    background-color:white;
-    border:0;
+.nav-tabs > li > a,
+.nav-tabs .nav-link {
+  border: 0;
+  border-radius: 0;
+  border-top: 5px solid transparent;
+  background: var(--ur-grey-3);
+  color: var(--ur-text);
 }
 
-.nav-tabs>li>a {
-    border-radius:0;
-    border:0;
-    background:#d2d0cf;
-    border-top: 5px solid transparent;
-}
-.tab-content>.active {
-background-color:white;
-padding:1em;
-}
-
-.nav-tabs>li.active>a, .nav-tabs>li.active>a:focus, .nav-tabs>li.active>a:hover {
-color:#900;
-border:0;
+.nav-tabs > li.active > a, .nav-tabs > li.active > a:focus, .nav-tabs > li.active > a:hover,
+.nav-tabs .nav-link.active, .nav-tabs .nav-link.active:focus, .nav-tabs .nav-link.active:hover,
+.nav-tabs .nav-item.show .nav-link {
+  background-color: #fff;
+  color: var(--ur-red);
+  border: 0;
+  border-radius: 0;
+  border-top: 5px solid var(--ur-red) !important;
 }
 
-.nav-tabs>li.active>a, .nav-tabs>li.active>a:focus, .nav-tabs>li.active>a:hover {
-border-radius:0;
-border-top: 5px solid #900 !important;
+.s-lib-jqtabs div.tab-content {
+  background-color: #fff;
+  border: 0;
 }
 
-#s-lg-er-nav>ul>li, #s-lg-hp-nav>ul>li, #s-lg-profile-nav>ul>li, #s-lg-srch-nav>ul>li {
-background: rgb(222, 221, 220) !important;
+.tab-content > .active {
+  background-color: #fff;
+  padding: 1em;
 }
 
-.nav .s-lg-index-nav-btn>button {
-color: #000000;
+/* ---------- Guide navigation: side-nav layout ----------
+   Styled after the richmond.edu section menu (#sub-nav): white card, hairline dividers,
+   current page in bold red with a red bar on the left.
+   Also overrides the tab colours Springshare writes inline from Look & Feel
+   (bs5/bootstrap_tab_box_css.twig: 4px-rounded #990000 / #000066 pills).
+   That block has :hover/.active rules that change padding, borders, float and
+   font-weight, which made items jump on hover. The doubled ID
+   (#s-lg-tabs-container#s-lg-tabs-container) outranks all of them, and each item's
+   size is set once in its base rule so hover/focus/current only change colours.
+   Springshare's BS5 markup:
+     li.nav-item[.active] > a.nav-link[.active]
+     li.nav-item.dropdown > a.nav-link.s-lg-tab-top-link + a.s-lg-tab-drop.dropdown-toggle + ul.s-lg-subtab-ul.dropdown-menu
+     li.nav-item.dropdown > a.nav-link + ul.s-lg-subtab-ul.nav (open when a sub-page is current)
+       > li.dropdown-item[.active] > a.d-block */
+#s-lg-tabs-container#s-lg-tabs-container ul.split-button-nav.flex-column {
+  margin-bottom: 1rem;
+  padding: 0;
+  background: #fff;
+  border: 1px solid #e3e3e3;
+  border-radius: 3px;
 }
 
-#s-lg-profile-nav a{
-    border-bottom:0;
+.split-button-nav.flex-column > .nav-item {
+  margin: 0 !important; /* Springshare adds .mb-1, which leaves grey gaps */
+  padding: 0;
+  border: 0;
+  width: 100%;
 }
 
-
-.nav-pills>li.active>button, .nav-pills>li.active>button:focus, .nav-pills>li.active>button:hover {
-background-color: #900;
-color: #fff;
-border-radius: 0;
+.split-button-nav.flex-column > .nav-item + .nav-item {
+  border-top: 1px solid #ececec;
 }
 
-.nav-pills>li.active>a, .nav-pills>li.active>a:focus, .nav-pills>li.active>a:hover {
-background-color: #900;
-color: #fff;
-border-radius: 0;
+#s-lg-tabs-container#s-lg-tabs-container .split-button-nav.flex-column .nav-link {
+  position: relative;
+  display: block;
+  float: none;
+  width: auto;
+  margin: 0;
+  padding: 0.8rem 1.25rem;
+  background: #fff;
+  color: var(--ur-text);
+  font-weight: normal;
+  line-height: 1.35;
+  text-decoration: none;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-h2.s-lib-box-title:has(+div > div > div.s-lib-profile-container){
- font-size: 1.1em !important;
-text-align: center;
-background: #dedddc;
-border-top-right-radius:0;
-border-top-left-radius:0;
+#s-lg-tabs-container#s-lg-tabs-container .split-button-nav.flex-column .nav-link:hover {
+  background: #f6f6f6;
+  color: var(--ur-red);
 }
 
-.s-lib-box-content:has(div.s-lib-profile-container){
-    padding:0;
+#s-lg-tabs-container#s-lg-tabs-container .split-button-nav.flex-column .nav-link:focus-visible,
+#s-lg-tabs-container#s-lg-tabs-container .split-button-nav.flex-column .s-lg-tab-drop:focus-visible,
+#s-lg-tabs-container#s-lg-tabs-container .s-lg-subtab-ul a:focus-visible {
+  outline: 2px solid var(--ur-navy);
+  outline-offset: -2px;
 }
 
-#s-lg-public-skiplink{
-    color:white;
-    background-color:#900;
+/* Current page */
+#s-lg-tabs-container#s-lg-tabs-container .split-button-nav.flex-column .nav-link.active,
+#s-lg-tabs-container#s-lg-tabs-container .split-button-nav.flex-column > li.active > .nav-link {
+  background: #fff;
+  color: var(--ur-red);
+  font-weight: 700;
+  box-shadow: inset 4px 0 0 var(--ur-red);
 }
 
-a.btn-spring{
-    color: #fff !important;
-background-color: #900;
-border-color: transparent;
-border-radius: 0;
-border: 0;
-margin-top: 1em;
+#s-lg-tabs-container#s-lg-tabs-container .split-button-nav.flex-column .nav-link.active:hover,
+#s-lg-tabs-container#s-lg-tabs-container .split-button-nav.flex-column .nav-link.active:focus {
+  background: #f6f6f6;
+  color: var(--ur-red);
+  font-weight: 700;
 }
 
-a.btn-spring:hover, a.btn-spring:focus{
-    background-color: #d60000;
-    border-bottom: 0px solid transparent;
-text-decoration: none;
+/* Page with sub-pages: page link + chevron toggle on one row */
+.split-button-nav.flex-column > .nav-item.dropdown {
+  display: flex !important;
+  flex-wrap: wrap;
 }
 
-.nav-tabs {
-border-bottom: 0;
+.split-button-nav.flex-column > .nav-item.dropdown > .nav-link {
+  flex: 1 1 0;
+  min-width: 0;
 }
 
-.dropdown-menu>li>a{
-    border-bottom:0;
+#s-lg-tabs-container#s-lg-tabs-container .split-button-nav.flex-column .s-lg-tab-drop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 2.75rem;
+  float: none;
+  position: static;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: var(--ur-text);
+  border: 0;
+  border-radius: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-
-a:has(img) {
-border-bottom: 0;
+#s-lg-tabs-container#s-lg-tabs-container .split-button-nav.flex-column .s-lg-tab-drop:hover {
+  background: #f6f6f6;
+  color: var(--ur-red);
 }
 
-.s-lg-subtab-ul > li > a {
-padding-left: 30px !important;
+/* Replace Bootstrap's caret with the richmond.edu chevron */
+#s-lg-tabs-container#s-lg-tabs-container .split-button-nav.flex-column .s-lg-tab-drop::after {
+  content: "";
+  display: block;
+  width: 7px;
+  height: 7px;
+  margin: 0;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
 }
 
-.s-lg-subtab-ul > li:last-child {
-border-bottom:1px solid #bab6b5;
+#s-lg-tabs-container#s-lg-tabs-container .split-button-nav.flex-column .s-lg-tab-drop[aria-expanded="true"]::after {
+  transform: rotate(45deg);
 }
 
-/*kyle's custom buttons */
+/* Sub-page list (both the pop-up menu and the open list) */
+#s-lg-tabs-container#s-lg-tabs-container .s-lg-subtab-ul {
+  flex: 1 0 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: #fff;
+  border: 0;
+  border-top: 1px solid #ececec;
+  border-radius: 0;
+}
 
-.btn-carrie-custom {
-color: #ffffff;
-background-color: #990000;
-border-color: #000;
-margin-bottom:.5em;}
+#s-lg-tabs-container#s-lg-tabs-container .s-lg-subtab-ul.dropdown-menu {
+  border: 1px solid #e3e3e3;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
 
-.btn-carrie-custom:hover {
-color: #ffffff;
-background-color: #000066;
-border-color: #000}
+#s-lg-tabs-container#s-lg-tabs-container .s-lg-subtab-ul > li {
+  margin: 0 !important;
+  padding: 0;
+  background: #fff;
+  white-space: normal;
+}
 
+#s-lg-tabs-container#s-lg-tabs-container .s-lg-subtab-ul > li + li {
+  border-top: 1px solid #ececec;
+}
+
+#s-lg-tabs-container#s-lg-tabs-container .s-lg-subtab-ul > li > a {
+  display: block;
+  margin: 0;
+  padding: 0.65rem 1.25rem 0.65rem 1.75rem;
+  font-size: 0.9375rem;
+  font-weight: normal;
+  line-height: 1.35;
+  color: #5f5f5f;
+  background: #fff;
+  text-decoration: none;
+  border: 0;
+  border-radius: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#s-lg-tabs-container#s-lg-tabs-container .s-lg-subtab-ul > li > a:hover,
+#s-lg-tabs-container#s-lg-tabs-container .s-lg-subtab-ul > li > a:focus {
+  background: #f6f6f6;
+  color: var(--ur-red);
+}
+
+#s-lg-tabs-container#s-lg-tabs-container .s-lg-subtab-ul > li.active,
+#s-lg-tabs-container#s-lg-tabs-container .s-lg-subtab-ul > li:active {
+  background: #fff; /* .dropdown-item.active would otherwise fill the row */
+}
+
+#s-lg-tabs-container#s-lg-tabs-container .s-lg-subtab-ul > li.active > a {
+  background: #fff;
+  color: var(--ur-red);
+  font-weight: 700;
+  box-shadow: inset 4px 0 0 var(--ur-red);
+}
+
+#s-lg-tabs-container#s-lg-tabs-container .s-lg-subtab-ul > li.active > a:hover,
+#s-lg-tabs-container#s-lg-tabs-container .s-lg-subtab-ul > li.active > a:focus {
+  background: #f6f6f6;
+  color: var(--ur-red);
+}
+
+/* ---------- Tab-layout guide nav (horizontal tabs; see tab-layout-custom.html for the rest) ---------- */
+#s-lg-tabs-container .nav-tabs > li > a, #s-lg-tabs-container .nav-tabs > li > button,
+#s-lg-tabs-container .nav-tabs .nav-link {
+  border-radius: 0;
+  font-weight: normal;
+}
+
+#s-lg-tabs-container .nav-tabs > .active > a, #s-lg-tabs-container .nav-tabs > .active > button,
+#s-lg-tabs-container .nav-tabs .nav-link.active {
+  color: #fff;
+  background: var(--ur-red);
+  border: 1px solid transparent;
+}
+
+/* Sub-page indent for older (BS3) markup */
+.s-lg-tabs-side .s-lg-boxnav {
+  margin-left: 0;
+}
+
+/* Boxes shown under the side nav */
+ul.list-group.s-lg-boxnav {
+  background: #fff !important;
+}
+
+.s-lg-tabs-side .s-lg-boxnav .list-group-item {
+  padding-top: 0;
+  padding-bottom: 4px;
+  margin: 0;
+  background-color: #fff;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--ur-grey-4);
+}
+
+.s-lg-tabs-side .s-lg-boxnav .list-group-item a {
+  border: 0;
+  text-decoration: underline;
+  font-weight: normal;
+}
+
+.s-lg-tabs-side .s-lg-boxnav .list-group-item:hover {
+  background-color: var(--ur-grey-3) !important;
+}
+
+/* ---------- Dropdowns ---------- */
+.dropdown-menu {
+  --bs-dropdown-border-radius: 0;
+  --bs-dropdown-link-active-bg: #900;
+  --bs-dropdown-link-active-color: #fff;
+  --bs-dropdown-link-hover-color: #900;
+}
+
+/* ---------- Accordions ---------- */
+/* BS3 panels (older guide content) */
+div.panel > div.panel-heading {
+  background: var(--ur-grey-2) !important;
+  border: 0 !important;
+}
+
+.panel.panel-default {
+  background: transparent;
+  border: 0;
+}
+
+/* BS5 accordions / cards (replace panels in new content) */
+.accordion {
+  --bs-accordion-border-radius: 0;
+  --bs-accordion-inner-border-radius: 0;
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.2rem rgba(9, 59, 120, 0.25);
+  --bs-accordion-active-color: #262525;
+  --bs-accordion-active-bg: #dedddc;
+}
+
+.accordion-button,
+.card > .card-header {
+  background: var(--ur-grey-2);
+  color: var(--ur-text);
+  border: 0;
+}
+
+.accordion-item,
+.card {
+  background: transparent;
+  border-radius: 0;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  background: var(--ur-text);
+  color: var(--ur-grey-4);
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+
+.s-lib-footer {
+  background: var(--ur-text);
+  color: var(--ur-grey-4);
+  border-bottom: 1px solid var(--ur-grey-4);
+  border-top: 0;
+}
+
+footer a,
+span.s-lg-text-greyout,
+#s-lib-footer-login-link a, #s-lib-footer-support-link a {
+  color: var(--ur-grey-4) !important;
+}
+
+footer a:hover, footer a:focus {
+  color: #fff !important;
+}
+
+/* ---------- A-Z Databases page ----------
+   Formerly in databases-a-z-style.css (removed); the A-Z page now uses this file. */
+
+/* Search panel */
+#az-search-col-1 > nav.navbar,
+#az-search-col-1 > nav {
+  background-color: var(--ur-grey-2);
+  border-radius: 0;
+}
+
+/* Letter index: plain bold letters, current letter in a red block */
+#s-lg-az-index .btn-group {
+  flex-wrap: wrap;
+}
+
+#s-lg-az-index .btn {
+  margin: 0 2px 2px 0;
+  padding: 0 5px;
+  color: var(--ur-text);
+  font-weight: 700;
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0;
+}
+
+#s-lg-az-index .btn:hover,
+#s-lg-az-index .btn:focus-visible {
+  color: var(--ur-red);
+  background: var(--ur-grey-3);
+}
+
+#s-lg-az-index .btn.active-alpha,
+#s-lg-az-index .btn.active-alpha:hover {
+  color: #fff;
+  background: var(--ur-red);
+  border-color: var(--ur-red);
+}
+
+#s-lg-az-index .btn:disabled,
+#s-lg-az-index .btn[disabled] {
+  color: var(--ur-grey-4);
+  background: transparent;
+  border-color: transparent;
+}
+
+/* Results */
+.s-lg-db-panel-title {
+  border-bottom: 1px solid var(--ur-grey-4);
+  padding-bottom: 0.25rem;
+}
+
+.az-configured-fields-label,
+.az-configured-fields-value,
+#s-lg-az-popular .az-description, #s-lg-az-popular .az-description-full,
+#s-lg-az-trials .az-description, #s-lg-az-trials .az-description-full {
+  color: var(--ur-text);
+}
+
+.s-lg-az-result-badge-new {
+  background-color: var(--ur-red);
+}
+
+.az-filter-chip > a,
+a#az-mobile-filter-edit,
+.az-landing-back-link {
+  border-bottom: 0;
+}
+
+div.az-icons > ul > li > img.s-lg-icon {
+  max-height: 1.5em;
+  max-width: none;
+  vertical-align: bottom;
+}
+
+.az-icon-legend-row {
+  border-bottom: 1px dashed #b0b0b0;
+}
+
+/* Sidebar boxes (Featured this Month, New / Trial, Icon legend, custom boxes): grey, square, no border.
+   Springshare styles these by ID (#s-lg-az-popular #f5f5f5, #s-lg-az-trials #eef6ff) and sets
+   border-radius: .75rem !important on the buttons, hence the IDs and !important here. */
+.public-collapsible-box,
+#s-lg-az-popular, #s-lg-az-trials {
+  border-radius: 0;
+}
+
+.public-collapsible-box .accordion-item,
+.public-collapsible-box h2.accordion-header > button,
+#s-lg-az-popular .accordion-item, #s-lg-az-popular h2.accordion-header > button,
+#s-lg-az-trials .accordion-item, #s-lg-az-trials h2.accordion-header > button,
+#s-lg-az-icon-legend .accordion-item, #s-lg-az-icon-legend h2.accordion-header > button {
+  background-color: var(--ur-grey-2);
+  border: 0;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+#s-lg-az-popular > a, #s-lg-az-trials > a {
+  color: var(--ur-text);
+}
+
+.public-collapsible-box h2.accordion-header > button {
+  font-size: 1.5rem;
+}
+
+.public-collapsible-box h2.accordion-header > button:focus-visible {
+  outline: 2px solid var(--ur-navy);
+  outline-offset: -2px;
+}
+
+/* Hide the intro sentence in each sidebar box */
+#s-lg-az-popular-body > div > p,
+#s-lg-az-trials-body > div > p,
+#s-lg-az-icon-legend-body > div > p {
+  display: none;
+}
+
+.fa.fa-angle-down.me-2.fs-4 {
+  display: none;
+}
+
+/* Filter drop-downs (select2) */
+.select2-container--bootstrap5 .select2-dropdown .select2-results__option.select2-results__option--highlighted,
+.select2-container--bootstrap5 .select2-dropdown .select2-results__option.select2-results__option--selected {
+  background-color: var(--ur-grey-2);
+  color: var(--ur-text);
+  transition: color 0.2s ease;
+}
+
+/* Selected subject "pills" */
+#az-public-mobile-filters .select2-selection__choice, #s-lg-az-filters .select2-selection__choice {
+  background: lightgray !important;
+  padding: 0.8em;
+  border-radius: 30px;
+}
+
+#az-public-mobile-filters .select2-selection__choice__remove, #s-lg-az-filters .select2-selection__choice__remove {
+  display: block !important;
+  background-color: rgb(85, 85, 85);
+  opacity: 1;
+}
+
+.select2-selection__choice__remove:hover, .select2-selection__choice__remove:focus {
+  background-color: var(--ur-red-hover) !important;
+}
+
+.select2-container--bootstrap5 .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) .select2-selection__choice .select2-selection__choice__display {
+  margin-left: 30px;
+}
+
+/* Hide the placeholder once a search box or drop-down has focus */
+textarea.select2-search__field:focus::placeholder,
+input.s-lg-az-search.form-control:focus::placeholder {
+  color: transparent;
+  opacity: 0;
+}
+
+/* Animated caret on the drop-downs */
+.select2 .select2-selection::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  display: inline-flex;
+  border-top: 0;
+  border-right: 0.3em solid transparent;
+  border-bottom: 0.3em solid;
+  border-left: 0.3em solid transparent;
+  transform: rotate(180deg) translateY(0.15rem);
+  transition: all 0.3s linear;
+}
+
+.select2-container--open .select2-selection::after {
+  transform: translateY(-0.15rem);
+}
+
+/* ---------- Springshare BS3 helper classes ----------
+   Springshare's Bootstrap 5 stylesheet (lg-public-bs5.min.css) drops these helpers,
+   but our templates and some Springshare widget output still use them.
+   Same values as the old lg-public.min.css. */
+.bold, .s-lg-bold { font-weight: 700; }
+.pad-top-sm { padding-top: 5px; }
+.pad-top-med { padding-top: 10px; }
+.pad-bottom-sm { padding-bottom: 5px; }
+.pad-bottom-med { padding-bottom: 10px; }
+.pad-left-sm { margin-left: 5px !important; }
+.pad-left-med { margin-left: 15px; }
+.pad-right-sm { margin-right: 5px !important; }
+.pad-right-med { margin-right: 15px !important; }
+.margin-top-sm { margin-top: 5px !important; }
+.margin-top-med { margin-top: 10px !important; }
+.margin-bottom-sm { margin-bottom: 5px !important; }
+.margin-bottom-med { margin-bottom: 10px !important; }
+.s-lib-side-borders { border-left: 0; border-right: 0; }
+.s-lg-h-separator { border-right: 1px solid #acacac; margin-right: 10px; }
+
+/* Guide footer meta line (last updated | URL | print) */
+#s-lg-guide-header-attributes {
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
+}
+
+#s-lg-guide-header-attributes li {
+  float: left;
+  padding: 0 10px 0 0;
+}
+
+#s-lib-footer-login-link, #s-lib-footer-support-link {
+  display: inline;
+  padding: 0 3px;
+}
+
+/* ---------- Misc ---------- */
+#s-lg-public-skiplink {
+  color: #fff;
+  background-color: var(--ur-red);
+}
+
+/* Remove the scroll-to-top button */
+#s-lib-scroll-top {
+  display: none;
+}
+
+/* Hide button to show more profiles since profile landing page shows everyone, not just librarians
+#col2 > div:nth-child(3) .s-lg-hp-btn-section {
+  display: none;
+}
+*/
 </style>

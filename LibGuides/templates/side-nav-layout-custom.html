@@ -2,7 +2,7 @@
 <body class="s-lg-guide-body">
 <!--<div class="logo-container-hm large-3 cell">
             <a href="https://www.richmond.edu" id="university-logo-hm" aria-label="University of Richmond">
-                <span class="hidden">University of Richmond</span>
+                <span class="visually-hidden">University of Richmond</span>
             </a>
         </div> -->
 {{skip_link}}
@@ -15,7 +15,7 @@
     <nav id="s-lib-bc" class="container" aria-label="breadcrumb">
         {{breadcrumbs}}
     </nav>
-    <div class="pull-right">
+    <div class="float-end">
         <!--<div id="s-lg-guide-header-search">
             {{guide_search}}        </div>-->
         {{ADMIN_MINI_CMD_BAR}}
@@ -29,7 +29,7 @@
         <div class="col-md-3 s-lg-tabs-side pad-bottom-med">
             <div id="s-lg-tabs-container">
                 <div id="s-lg-guide-tabs" aria-label="Guide Pages">
-                    <ul role="navigation" class="nav nav-pills nav-stacked split-button-nav">
+                    <ul role="navigation" class="nav nav-pills flex-column split-button-nav">
                         {{guide_nav}}
                     </ul>
                     {{side_nav_boxes}}
@@ -84,13 +84,13 @@
                 {{print_url_display}}
             </li>
         </ul>
-        <div id="s-lib-footer-login-link" class="pull-right pad-right-med">
+        <div id="s-lib-footer-login-link" class="float-end pad-right-med">
             {{login_url_display}}        </div>
     </div>
     <div class="pad-bottom-sm clearfix">
-        <div id="s-lib-footer-support-link" class="pull-right pad-right-med">
+        <div id="s-lib-footer-support-link" class="float-end pad-right-med">
             <a href="mailto:amorton@richmond.edu">Report a problem</a>        </div>
-        <div id="s-lg-guide-header-subjects" class="pad-top-sm pad-left-med pad-right-med pull-left">
+        <div id="s-lg-guide-header-subjects" class="pad-top-sm pad-left-med pad-right-med float-start">
             {{guide_subjects}}
         </div>
         <div id="s-lg-guide-header-tags" class="pad-top-sm pad-left-med">
@@ -101,11 +101,11 @@
 <!-- END: Page Footer -->
 <!-- scroll_top.twig -->
 <div id="s-lib-scroll-top">
-    <a href="javascript:void(0);" onclick="jQuery('body').focus();" title="Back to Top"
+    <a href="#" onclick="jQuery('body').focus(); window.scrollTo({top: 0, behavior: 'smooth'}); return false;" title="Back to Top"
        aria-label="Back to Top">
         <span class="fa-stack fa-lg" aria-hidden="true">
             <i class="fa fa-square-o fa-stack-2x"></i>
-            <i class="fa fa-angle-double-up fa-stack-1x" style="position:relative; bottom:2px;"></i>
+            <i class="fa fa-angle-double-up fa-stack-1x"></i>
         </span>
     </a>
 </div>
@@ -116,40 +116,34 @@
         <!-- END: Custom Footer -->
     </footer>
 <script>
-//short script to set the middle column to full width in the situation that a side-nav libguides template with three columns has an empty third column.
-
-let thirdColumnBoxes = document.querySelector('#s-lg-col-2 > .s-lg-col-boxes');
-let secondColumnBoxes = document.querySelector('#s-lg-col-1');
-
-if (thirdColumnBoxes.childNodes.length<2){
-
-secondColumnBoxes.className="col-md-12";
-
-}
-
-// solution adapted from Marko Ilic, https://css-tricks.com/working-with-javascript-media-queries/
-
-// Create a condition that targets viewports at least 768px wide
-const mediaQuery = window.matchMedia('(max-width: 993px)');
-let profileBox = document.querySelector('#s-lg-col-0');
-let mainColumn = document.querySelector('#s-lg-col-1');
-let navTabs = document.querySelector('#s-lg-guide-tabs');
-
-function handleTabletChange(e) {
-  // Check if the media query is true
-  if (e.matches) {
-    // Then log the following message to the console
-    console.log('Media Query Matched!')
-    mainColumn.append(profileBox);
-  } else {
-navTabs.append(profileBox);
+// If the right-hand column (#s-lg-col-2) has no boxes, let the main column use the full width.
+(function () {
+  var thirdColumnBoxes = document.querySelector('#s-lg-col-2 > .s-lg-col-boxes');
+  var secondColumn = document.querySelector('#s-lg-col-1');
+  if (thirdColumnBoxes && secondColumn && thirdColumnBoxes.children.length === 0) {
+    secondColumn.classList.remove('col-md-8');
+    secondColumn.classList.add('col-md-12');
   }
-}
 
-// Register event listener
-mediaQuery.addListener(handleTabletChange)
+  // Move the profile box (#s-lg-col-0) under the main content on screens below Bootstrap 5's "lg" breakpoint,
+  // and back under the side nav on wider screens.
+  // Adapted from Marko Ilic, https://css-tricks.com/working-with-javascript-media-queries/
+  var mediaQuery = window.matchMedia('(max-width: 991.98px)');
+  var profileBox = document.querySelector('#s-lg-col-0');
+  var mainColumn = document.querySelector('#s-lg-col-1');
+  var navTabs = document.querySelector('#s-lg-guide-tabs');
+  if (!profileBox || !mainColumn || !navTabs) { return; }
 
-// Initial check
-handleTabletChange(mediaQuery)
+  function handleTabletChange(e) {
+    if (e.matches) {
+      mainColumn.append(profileBox);
+    } else {
+      navTabs.append(profileBox);
+    }
+  }
+
+  mediaQuery.addEventListener('change', handleTabletChange);
+  handleTabletChange(mediaQuery);
+})();
 </script>
 </body>

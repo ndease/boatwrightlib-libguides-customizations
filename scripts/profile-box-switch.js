@@ -1,24 +1,21 @@
-// solution adapted from Marko Ilic, https://css-tricks.com/working-with-javascript-media-queries/
+// Move the profile box (#s-lg-col-0) under the main content below Bootstrap 5's "lg" breakpoint (992px),
+// and back under the side nav on wider screens.
+// Adapted from Marko Ilic, https://css-tricks.com/working-with-javascript-media-queries/
+(function () {
+  var mediaQuery = window.matchMedia('(max-width: 991.98px)');
+  var profileBox = document.querySelector('#s-lg-col-0');
+  var mainColumn = document.querySelector('#s-lg-col-1');
+  var navTabs = document.querySelector('#s-lg-guide-tabs');
+  if (!profileBox || !mainColumn || !navTabs) { return; }
 
-// Create a condition that targets viewports at least 768px wide
-const mediaQuery = window.matchMedia('(max-width: 993px)');
-let profileBox = document.querySelector('#s-lg-col-0');
-let mainColumn = document.querySelector('#s-lg-col-1');
-let navTabs = document.querySelector('#s-lg-guide-tabs');
-
-function handleTabletChange(e) {
-  // Check if the media query is true
-  if (e.matches) {
-    // Then log the following message to the console
-    console.log('Media Query Matched!')
-    mainColumn.append(profileBox);
-  } else {
-  	navTabs.append(profileBox);
+  function handleTabletChange(e) {
+    if (e.matches) {
+      mainColumn.append(profileBox);
+    } else {
+      navTabs.append(profileBox);
+    }
   }
-}
 
-// Register event listener
-mediaQuery.addListener(handleTabletChange)
-
-// Initial check
-handleTabletChange(mediaQuery)
+  mediaQuery.addEventListener('change', handleTabletChange);
+  handleTabletChange(mediaQuery);
+})();

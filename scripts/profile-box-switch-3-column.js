@@ -1,10 +1,9 @@
-//short script to set the middle column to full width in the situation that a side-nav libguides template with three columns has an empty third column.
-
-let thirdColumnBoxes = document.querySelector('#s-lg-col-2 > .s-lg-col-boxes');
-let secondColumnBoxes = document.querySelector('#s-lg-col-1');
-
-if (thirdColumnBoxes.childNodes.length<2){
-
-secondColumnBoxes.className="col-md-12";
-
-}
+// If the right-hand column (#s-lg-col-2) of a side-nav guide has no boxes, let the main column use the full width.
+(function () {
+  var thirdColumnBoxes = document.querySelector('#s-lg-col-2 > .s-lg-col-boxes');
+  var secondColumn = document.querySelector('#s-lg-col-1');
+  if (thirdColumnBoxes && secondColumn && thirdColumnBoxes.children.length === 0) {
+    secondColumn.classList.remove('col-md-8');
+    secondColumn.classList.add('col-md-12');
+  }
+})();
