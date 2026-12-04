@@ -488,6 +488,67 @@ h2.s-lib-box-title:has(+ div > div > div.s-lib-profile-container) {
   padding: 0;
 }
 
+/* Profile photos: same-size circles everywhere. Uploaded photos come in every
+   shape (portrait, landscape, square), so crop them to a square with
+   object-fit, aimed a little above centre where faces usually are. */
+.s-lib-profile-image img,
+.s-lib-featured-profile-image img {
+  display: block;
+  width: 150px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center 25%;
+  padding: 0;
+  background: var(--ur-grey-2);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+/* Profile box: white ring so the photo stands off the grey box */
+.s-lib-profile-image img {
+  border: 4px solid #fff;
+}
+
+/* Profiles page grid and homepage librarian list */
+.s-lib-featured-profile-container {
+  width: 170px;
+  margin: 0 0.25rem 1.5rem;
+}
+
+.s-lib-featured-profile-container > a {
+  display: block;
+  border-bottom: 0;
+}
+
+.s-lib-featured-profile-image {
+  height: auto;
+  overflow: visible;
+}
+
+.s-lib-featured-profile-image img {
+  transition: box-shadow 0.15s ease-in-out;
+}
+
+.s-lib-featured-profile-container > a:hover .s-lib-featured-profile-image img,
+.s-lib-featured-profile-container > a:focus-visible .s-lib-featured-profile-image img {
+  box-shadow: 0 0 0 4px var(--ur-red);
+}
+
+.s-lib-featured-profile-name {
+  margin-top: 0.75rem;
+  color: var(--ur-text);
+  font-weight: 700;
+}
+
+.s-lib-featured-profile-container > a:hover .s-lib-featured-profile-name,
+.s-lib-featured-profile-container > a:focus-visible .s-lib-featured-profile-name {
+  color: var(--ur-red);
+}
+
 .s-lib-profile-email a,
 .s-lib-profile-widget button {
   width: 100%;
@@ -636,13 +697,32 @@ div.txt.pad-top-sm > a {
   margin-bottom: 0 !important;
 }
 
+.nav-tabs {
+  gap: 0.25rem;
+}
+
+/* Same box in every state (only colours change), at least 44px tall for touch */
 .nav-tabs > li > a,
 .nav-tabs .nav-link {
+  display: block;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0.65rem 1.5rem 0.75rem;
+  line-height: 1.35;
   border: 0;
   border-radius: 0;
   border-top: 5px solid transparent;
   background: var(--ur-grey-3);
   color: var(--ur-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-tabs > li > a:hover, .nav-tabs > li > a:focus,
+.nav-tabs .nav-link:hover, .nav-tabs .nav-link:focus {
+  background: var(--ur-grey-2);
+  color: var(--ur-red);
+  border-top-color: var(--ur-grey-4);
 }
 
 .nav-tabs > li.active > a, .nav-tabs > li.active > a:focus, .nav-tabs > li.active > a:hover,
@@ -655,6 +735,18 @@ div.txt.pad-top-sm > a {
   border-top: 5px solid var(--ur-red) !important;
 }
 
+/* Springshare adds a light-blue a:focus outline; keep a ring for keyboard users only */
+.nav-tabs > li > a:focus:not(:focus-visible),
+.nav-tabs .nav-link:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.nav-tabs > li > a:focus-visible,
+.nav-tabs .nav-link:focus-visible {
+  outline: 2px solid var(--ur-navy);
+  outline-offset: -2px;
+}
+
 .s-lib-jqtabs div.tab-content {
   background-color: #fff;
   border: 0;
@@ -662,7 +754,7 @@ div.txt.pad-top-sm > a {
 
 .tab-content > .active {
   background-color: #fff;
-  padding: 1em;
+  padding: 1.5rem;
 }
 
 /* ---------- Guide navigation: side-nav layout ----------
@@ -924,24 +1016,185 @@ div.panel > div.panel-heading {
   border: 0;
 }
 
-/* BS5 accordions / cards (replace panels in new content) */
+/* BS5 accordions: richmond.edu style (.accordion-container-hm)
+   Used by the homepage guide lists (By Subject / Group / Type / Owner) and by
+   accordions in guide content. Transparent rows with a grey rule above each,
+   bold Roboto titles, a large red "+" / "–" on the right, grey title bar on
+   hover and when open, white content panel.
+   The A-Z sidebar boxes (.public-collapsible-box) keep their own grey-box look. */
 .accordion {
   --bs-accordion-border-radius: 0;
   --bs-accordion-inner-border-radius: 0;
-  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.2rem rgba(9, 59, 120, 0.25);
+  --bs-accordion-btn-focus-box-shadow: none;
   --bs-accordion-active-color: #262525;
-  --bs-accordion-active-bg: #dedddc;
+  --bs-accordion-active-bg: #d2d0cf;
 }
 
-.accordion-button,
+.accordion:not(.public-collapsible-box) {
+  margin-bottom: 2rem;
+  background: transparent;
+}
+
+.accordion:not(.public-collapsible-box) > .accordion-item {
+  background: transparent;
+  border: 0 !important;
+  border-top: 1px solid var(--ur-grey-4) !important;
+  border-radius: 0 !important;
+  margin: 0;
+}
+
+.accordion:not(.public-collapsible-box) > .accordion-item:last-child {
+  border-bottom: 1px solid var(--ur-grey-3) !important;
+}
+
+.accordion:not(.public-collapsible-box) .accordion-header {
+  margin: 0;
+}
+
+.accordion:not(.public-collapsible-box) .accordion-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 1.25rem 3.5rem 1.25rem 1rem;
+  background: transparent;
+  color: var(--ur-text);
+  font-family: "Roboto", Tahoma, sans-serif;
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  border: 0;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.accordion:not(.public-collapsible-box) .accordion-button .bold {
+  font-weight: 600;
+}
+
+.accordion:not(.public-collapsible-box) .accordion-button:hover,
+.accordion:not(.public-collapsible-box) .accordion-button:focus,
+.accordion:not(.public-collapsible-box) .accordion-button:not(.collapsed) {
+  background: var(--ur-grey-3);
+  color: var(--ur-text);
+}
+
+.accordion:not(.public-collapsible-box) .accordion-button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.accordion:not(.public-collapsible-box) .accordion-button:focus-visible {
+  outline: 2px solid var(--ur-navy);
+  outline-offset: -2px;
+}
+
+/* "+" when closed, "–" when open (replaces Bootstrap's chevron) */
+.accordion:not(.public-collapsible-box) .accordion-button::after,
+.accordion:not(.public-collapsible-box) .accordion-button:not(.collapsed)::after {
+  content: "+";
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  width: auto;
+  height: auto;
+  margin: 0;
+  background-image: none;
+  color: var(--ur-red);
+  font-family: "Roboto", Tahoma, sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  transform: translateY(-50%);
+  transition: none;
+}
+
+.accordion:not(.public-collapsible-box) .accordion-button:not(.collapsed)::after {
+  content: "\2013";
+}
+
+/* Guide count on the homepage lists: small grey tag next to the icon */
+.accordion:not(.public-collapsible-box) .accordion-button .badge {
+  order: 2;
+  float: none;
+  margin-left: auto;
+  padding: 0.3em 0.6em;
+  background: var(--ur-grey-2);
+  color: var(--ur-text);
+  font-family: "Roboto", Tahoma, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 0;
+}
+
+.accordion:not(.public-collapsible-box) .accordion-collapse {
+  border: 0;
+}
+
+.accordion:not(.public-collapsible-box) .accordion-body {
+  padding: 1.5rem;
+  background: #fff;
+  color: var(--ur-text);
+}
+
+/* Homepage subject/group list and e-reserves list: Springshare styles these
+   by ID with !important (grey rounded pills, no icon), so match that here. */
+#s-lg-index-list .accordion .accordion-item,
+#s-lg-er-content .accordion .accordion-item {
+  margin-bottom: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+#s-lg-index-list .accordion-button,
+#s-lg-er-content .accordion-button {
+  display: flex !important;
+  background-color: transparent !important;
+  border-radius: 0 !important;
+  text-decoration: none;
+}
+
+#s-lg-index-list .accordion-button:hover,
+#s-lg-index-list .accordion-button:focus,
+#s-lg-index-list .accordion-button:not(.collapsed),
+#s-lg-er-content .accordion-button:hover,
+#s-lg-er-content .accordion-button:focus,
+#s-lg-er-content .accordion-button:not(.collapsed) {
+  background-color: var(--ur-grey-3) !important;
+  text-decoration: none;
+}
+
+#s-lg-index-list .accordion-button::after,
+#s-lg-er-content .accordion-button::after {
+  display: block !important;
+}
+
+#s-lg-index-list .badge,
+#s-lg-er-content .badge {
+  background-color: var(--ur-grey-2);
+}
+
+/* Cards */
 .card > .card-header {
   background: var(--ur-grey-2);
   color: var(--ur-text);
   border: 0;
 }
 
-.accordion-item,
 .card {
+  background: transparent;
+  border-radius: 0;
+}
+
+/* A-Z sidebar boxes (and any other .public-collapsible-box) */
+.public-collapsible-box .accordion-button {
+  background: var(--ur-grey-2);
+  color: var(--ur-text);
+  border: 0;
+}
+
+.public-collapsible-box .accordion-item {
   background: transparent;
   border-radius: 0;
 }
@@ -1148,6 +1401,262 @@ input.s-lg-az-search.form-control:focus::placeholder {
   transform: translateY(-0.15rem);
 }
 
+/* ---------- Search results page (srch.php): richmond.edu search style ---------- */
+
+/* Search box: no grey navbar panel, underlined field, red button.
+   .bg-light/.border/.rounded are !important Bootstrap utilities. */
+#s-lg-srch-local .navbar {
+  margin-bottom: 1.5rem;
+  padding: 0;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+#s-lg-srch-local .container-fluid {
+  padding: 0;
+}
+
+/* Bootstrap hides the search box behind a toggle button on phones; always show it */
+#s-lg-srch-local .navbar-header {
+  display: none;
+}
+
+#s-lg-srch-local .navbar-collapse {
+  display: flex !important;
+  flex-basis: 100%;
+}
+
+#s-lg-srch-form {
+  width: 100%;
+  max-width: 48rem;
+  padding-top: 0;
+}
+
+#s-lg-srch-form .mb-3 {
+  margin-bottom: 0 !important;
+}
+
+#s-lg-srch-input-q {
+  padding: 0.5rem 0.5rem 0.5rem 2.25rem;
+  font-size: 1.125rem;
+  color: var(--ur-text);
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='6.5' cy='6.5' r='5' fill='none' stroke='%23990000' stroke-width='2'/%3E%3Cpath d='M10.3 10.3l4.5 4.5' stroke='%23990000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0.5rem center / 1.1rem;
+  border: 0;
+  border-bottom: 1px solid var(--ur-navy);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+#s-lg-srch-input-q:focus {
+  border-bottom-color: var(--ur-navy);
+  box-shadow: inset 0 -2px 0 var(--ur-navy);
+}
+
+#s-lg-srch-form .input-group > .btn {
+  margin-left: 0.75rem !important;
+  padding: 0.5rem 1.5rem;
+  color: #fff;
+  background: var(--ur-red);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+#s-lg-srch-form .input-group > .btn:hover,
+#s-lg-srch-form .input-group > .btn:focus-visible {
+  color: #fff;
+  background: var(--ur-red-hover);
+}
+
+/* "Search Results for: history" as a small uppercase label */
+#s-srch-control-header {
+  margin-bottom: 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+#s-srch-control-header em {
+  font-style: normal;
+  color: var(--ur-red);
+}
+
+/* Count / sort / pagination row */
+.s-srch-resultlist > .fw-bold {
+  display: flow-root;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--ur-grey-3);
+}
+
+/* Each result: thin rule between, like richmond.edu */
+.s-srch-result {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--ur-grey-3);
+}
+
+.s-srch-result-title > a {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.s-srch-result-title .s-srch-result-meta {
+  font-size: 0.875rem;
+}
+
+.s-srch-result-description {
+  margin-top: 0.35rem;
+  font-size: 1rem;
+}
+
+.s-srch-result-meta {
+  font-size: 0.875rem;
+}
+
+.s-srch-result .metalabel {
+  font-weight: 400;
+  color: #5f5f5f;
+}
+
+.s-srch-result .divider {
+  margin: 0 0.5rem;
+  color: var(--ur-grey-4);
+}
+
+.s-srch-result-highlights {
+  margin-top: 0.35rem;
+}
+
+.s-srch-result mark {
+  padding: 0 0.15em;
+  color: var(--ur-navy);
+  background: #c7d2e0;
+}
+
+/* URL line: small light italic, as on richmond.edu */
+.s-srch-result-url {
+  margin-top: 0.35rem;
+}
+
+.s-srch-result-url a,
+.s-srch-result-url a:visited {
+  font-size: 0.75rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--ur-text);
+  border-bottom: 0;
+  word-break: break-all;
+}
+
+.s-srch-result-url a:hover,
+.s-srch-result-url a:focus {
+  color: var(--ur-red);
+}
+
+/* Pagination: plain bold numbers, current page in a red block */
+#s-lg-srch-cols .pagination {
+  --bs-pagination-color: var(--ur-text);
+  --bs-pagination-bg: transparent;
+  --bs-pagination-border-width: 0;
+  --bs-pagination-border-radius: 0;
+  --bs-pagination-hover-color: var(--ur-red);
+  --bs-pagination-hover-bg: var(--ur-grey-3);
+  --bs-pagination-focus-color: var(--ur-red);
+  --bs-pagination-focus-bg: var(--ur-grey-3);
+  --bs-pagination-focus-box-shadow: none;
+  --bs-pagination-active-color: #fff;
+  --bs-pagination-active-bg: var(--ur-red);
+  --bs-pagination-active-border-color: var(--ur-red);
+  --bs-pagination-disabled-color: var(--ur-grey-4);
+  --bs-pagination-disabled-bg: transparent;
+  gap: 2px;
+  margin: 0;
+}
+
+/* Phones: pagination on its own line above the count instead of floating beside it */
+@media (max-width: 767.98px) {
+  .s-srch-resultlist > .fw-bold nav.float-end {
+    float: none !important;
+    margin-bottom: 0.75rem;
+    padding-left: 0 !important;
+  }
+
+  #s-lg-srch-cols .pagination {
+    flex-wrap: wrap;
+  }
+}
+
+#s-lg-srch-cols .pagination .page-link,
+#s-lg-srch-cols .pagination .page-link:visited {
+  min-width: 2rem;
+  padding: 0.3rem 0.6rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--bs-pagination-color);
+  border-bottom: 0;
+  border-radius: 0 !important;
+}
+
+#s-lg-srch-cols .pagination .page-link:hover,
+#s-lg-srch-cols .pagination .page-link:focus {
+  color: var(--ur-red);
+}
+
+#s-lg-srch-cols .pagination .page-item.active .page-link {
+  color: #fff;
+  background: var(--ur-red);
+}
+
+#s-lg-srch-cols .pagination .page-item.disabled .page-link {
+  color: var(--ur-grey-4);
+}
+
+/* Filters: grey square boxes like the A-Z sidebar, uppercase label */
+.s-lg-facet-div {
+  background: var(--ur-grey-2);
+  border: 0;
+  border-radius: 0;
+}
+
+.s-lg-facet-div-title {
+  float: left;
+  width: 100%;
+  padding-bottom: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--ur-grey-4);
+}
+
+.s-lg-facet-div-content {
+  clear: both;
+}
+
+.s-lg-facet-div .form-check-label {
+  font-size: 0.9375rem;
+}
+
+.s-lg-facet-div .form-check-input {
+  border-color: var(--ur-grey-4);
+  border-radius: 0;
+}
+
+.s-lg-facet-div .form-check-input:checked {
+  background-color: var(--ur-red);
+  border-color: var(--ur-red);
+}
+
+.s-lg-facet-div .form-check-input:focus {
+  border-color: var(--ur-navy);
+  box-shadow: 0 0 0 2px rgba(9, 59, 120, 0.35);
+}
+
 /* ---------- Springshare BS3 helper classes ----------
    Springshare's Bootstrap 5 stylesheet (lg-public-bs5.min.css) drops these helpers,
    but our templates and some Springshare widget output still use them.
@@ -1202,3 +1711,29 @@ input.s-lg-az-search.form-control:focus::placeholder {
 }
 */
 </style>
+<script>
+/* Bootstrap 5 tab fallback: older templates (e.g. the subject page) still use
+   BS3 tab markup (data-toggle="tab", li.active), which BS5 ignores. Upgrade it. */
+document.addEventListener('DOMContentLoaded', function () {
+  if (typeof bootstrap === 'undefined' || !bootstrap.Tab) return;
+  document.querySelectorAll('.nav-tabs > li > a[data-toggle="tab"][href^="#"]').forEach(function (link) {
+    var li = link.parentElement;
+    var active = li.classList.contains('active');
+    link.removeAttribute('data-toggle');
+    link.setAttribute('data-bs-toggle', 'tab');
+    link.classList.add('nav-link');
+    link.classList.toggle('active', active);
+    link.setAttribute('role', 'tab');
+    link.setAttribute('aria-selected', active ? 'true' : 'false');
+    li.classList.add('nav-item');
+    li.classList.remove('active');
+    li.setAttribute('role', 'presentation');
+    li.parentElement.setAttribute('role', 'tablist');
+    var pane = document.querySelector(link.getAttribute('href'));
+    if (pane) {
+      pane.setAttribute('role', 'tabpanel');
+      if (active) pane.classList.add('show');
+    }
+  });
+});
+</script>
