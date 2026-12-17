@@ -145,6 +145,18 @@ footer a {
   border-bottom: 0;
 }
 
+/* LibGuides book links (cover + title + author) wrap an image, so the rule above
+   removes their underline. Put it back: the cover is floated, so the red line
+   only runs under the title and author text, like any other link. */
+.s-lg-book-props > a {
+  border-bottom: 1px solid var(--ur-red);
+}
+
+.s-lg-book-props > a:hover,
+.s-lg-book-props > a:focus {
+  border-bottom-color: transparent;
+}
+
 /* Visible keyboard focus (richmond.edu uses a navy outline) */
 a:focus-visible,
 button:focus-visible,
